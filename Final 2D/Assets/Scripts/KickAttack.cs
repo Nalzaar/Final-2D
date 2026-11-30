@@ -6,19 +6,35 @@ public class KickAttack : MonoBehaviour
     [SerializeField] private Vector3 _kickAmount = Vector3.up;
 
     // Add a member variable to represent the timer.
-
+    private float _kTimer;
     // ------------------------------------------------------------------------
     private void OnEnable()
     {
         // Setup timer
+        _kTimer = _lifetime;
     }
 
     // ------------------------------------------------------------------------
     // Use a built-in Unity method that runs every frame...
     // Disable this GameObject when time runs out
-
+    private void Update()
+    {
+        _kTimer -= Time.deltaTime;
+        if (_kTimer < 0.0f)
+        {
+            gameObject.SetActive(false);
+        }
+    }
     // ------------------------------------------------------------------------
     // Use a built-in Unity collision detection method...
     // Check if the colliding object has a Kickable component-
     //      if so, Kick it!
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Kickable Item = collision.gameObject.GetComponent<Kickable>();
+        if (Item != null )
+        {
+            Item.Kick(_kickAmount);
+        }
+    }
 }

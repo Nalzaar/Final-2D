@@ -1,8 +1,7 @@
 # GDIM 31 Final: 2D
 ## Devlogs
 ### Milestone 1
-TODO.
-
+A technical problem I encountered while working on my final was getting my Timer Text to update. I initially approached like previous timers I've encountered in this class were we normally just get the value we need and turn it into a string and just project into the text. But to my surprise, the text didn't update and then was when I realized I had to pay attention to the component side of things and not just the scripts. Unfortunately I gave the wrong object the component and kept repeating the process until I decided to step back and went through each object whether it be a parent and an object and checked what components were already on an object before and then finally tied the text onto the component attached to the HUD object. 
 ### Milestone 2
 TODO.
 
