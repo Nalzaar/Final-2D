@@ -26,6 +26,7 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
 
         // Tell the HUD what the required items are.
+        _hud.SetRequiredItems(kItems);
         
     }
 
@@ -98,9 +99,13 @@ public class GameController : MonoBehaviour
         //      for that rarity category.
         switch(_rarityObj)
         {
-            
+            case Rarity.Common: _commonPoints += 1; break;
+            case Rarity.Uncommon: _uncommonPoints += 1; break;
+            case Rarity.Rare: _rarePoints += 1; break;
         }
         // Tell the HUD what item was kicked, and how many points we now have.
-        
+        _hud.KickedItem(_kickedobj);
+
+        _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
     }
 }

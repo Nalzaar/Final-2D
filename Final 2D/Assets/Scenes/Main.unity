@@ -1182,7 +1182,10 @@ MonoBehaviour:
   _gameOverUI: {fileID: 1060814027}
   _player: {fileID: 629295612}
   _maxTimeSeconds: 30
-  kItems: []
+  kItems:
+  - {fileID: 1373972185}
+  - {fileID: 1487739051}
+  - {fileID: 1823903835}
 --- !u!4 &269638588
 Transform:
   m_ObjectHideFlags: 0
@@ -1559,7 +1562,7 @@ MonoBehaviour:
   _itemImage: {fileID: 0}
   _checkImage: {fileID: 0}
   _filledCheckSprite: {fileID: 21300000, guid: 4352b2c0ebe124e4ab600e6a8d4a9010, type: 3}
-  _requiredItem: {fileID: 1373972185}
+  _requiredItem: {fileID: 0}
 --- !u!1 &473774674
 GameObject:
   m_ObjectHideFlags: 0
@@ -1607,7 +1610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 473774678}
   _explosionVfxPrefab: {fileID: 0}
 --- !u!58 &473774677
 CircleCollider2D:
@@ -2378,7 +2381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HUD
   _checklistParent: {fileID: 435332887}
-  _checklistItemPrefab: {fileID: 0}
+  _checklistItemPrefab: {fileID: 1095324042691676236, guid: b92c19f567cc9404fa4583031e0bd94a, type: 3}
   _timerDisplay: {fileID: 597781526}
 --- !u!1 &629295606
 GameObject:
@@ -2394,6 +2397,7 @@ GameObject:
   - component: {fileID: 629295614}
   - component: {fileID: 629295613}
   - component: {fileID: 629295615}
+  - component: {fileID: 629295616}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2475,6 +2479,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 519420032}
+  - {fileID: 671819119}
+  - {fileID: 1681657745}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &629295612
@@ -2489,8 +2495,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9172fa5fd06a410fb0a3778cc757b4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _kickLeft: {fileID: 0}
-  _kickRight: {fileID: 0}
+  _kickLeft: {fileID: 671819118}
+  _kickRight: {fileID: 1681657744}
   _gameController: {fileID: 269638587}
   _rigidbody: {fileID: 629295614}
   _animator: {fileID: 629295613}
@@ -2583,6 +2589,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1.125, y: 1.8125}
   m_Direction: 0
+--- !u!114 &629295616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629295606}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41bf64b7ad3b34741a64bf08085eb82d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KickAttack
+  _lifetime: 0.1
+  _kickAmount: {x: 0, y: 1, z: 0}
 --- !u!1 &657573721
 GameObject:
   m_ObjectHideFlags: 0
@@ -2716,6 +2736,90 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 657573721}
   m_CullTransparentMesh: 1
+--- !u!1 &671819118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 671819119}
+  - component: {fileID: 671819120}
+  - component: {fileID: 671819121}
+  m_Layer: 0
+  m_Name: left
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &671819119
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671819118}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 629295609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &671819120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671819118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41bf64b7ad3b34741a64bf08085eb82d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KickAttack
+  _lifetime: 0.1
+  _kickAmount: {x: 0, y: 7, z: 0}
+--- !u!70 &671819121
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671819118}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.5, y: 1}
+  m_Direction: 0
 --- !u!1 &712376025
 GameObject:
   m_ObjectHideFlags: 0
@@ -2820,7 +2924,7 @@ GameObject:
   - component: {fileID: 714548472}
   - component: {fileID: 714548471}
   - component: {fileID: 714548470}
-  - component: {fileID: 714548469}
+  - component: {fileID: 714548473}
   m_Layer: 0
   m_Name: jello_o
   m_TagString: Untagged
@@ -2843,20 +2947,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1284444835}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &714548469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 714548467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
-  _explosionVfxPrefab: {fileID: 0}
 --- !u!58 &714548470
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2980,6 +3070,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &714548473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714548467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Kickable
+  _rigidbody: {fileID: 714548471}
+  _explosionVfxPrefab: {fileID: 0}
 --- !u!1 &802140032
 GameObject:
   m_ObjectHideFlags: 0
@@ -8974,7 +9078,7 @@ GameObject:
   - component: {fileID: 1259212170}
   - component: {fileID: 1259212169}
   - component: {fileID: 1259212168}
-  - component: {fileID: 1259212167}
+  - component: {fileID: 1259212171}
   m_Layer: 0
   m_Name: burger2_o
   m_TagString: Untagged
@@ -8997,20 +9101,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1284444835}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1259212167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1259212165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
-  _explosionVfxPrefab: {fileID: 0}
 --- !u!58 &1259212168
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9134,6 +9224,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1259212171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259212165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Kickable
+  _rigidbody: {fileID: 1259212169}
+  _explosionVfxPrefab: {fileID: 0}
 --- !u!1 &1277889814
 GameObject:
   m_ObjectHideFlags: 0
@@ -9181,7 +9285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1277889818}
   _explosionVfxPrefab: {fileID: 0}
 --- !u!58 &1277889817
 CircleCollider2D:
@@ -9394,7 +9498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1296671666}
   _explosionVfxPrefab: {fileID: 0}
 --- !u!58 &1296671665
 CircleCollider2D:
@@ -9715,6 +9819,7 @@ GameObject:
   - component: {fileID: 1373972188}
   - component: {fileID: 1373972187}
   - component: {fileID: 1373972186}
+  - component: {fileID: 1373972190}
   m_Layer: 0
   m_Name: Bear_Item
   m_TagString: Untagged
@@ -9860,6 +9965,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1284444835}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1373972190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373972185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Kickable
+  _rigidbody: {fileID: 1373972186}
+  _explosionVfxPrefab: {fileID: 0}
 --- !u!1 &1379899752
 GameObject:
   m_ObjectHideFlags: 0
@@ -10523,6 +10642,7 @@ GameObject:
   - component: {fileID: 1487739053}
   - component: {fileID: 1487739055}
   - component: {fileID: 1487739054}
+  - component: {fileID: 1487739056}
   m_Layer: 0
   m_Name: bottledDrink_item
   m_TagString: Untagged
@@ -10668,6 +10788,20 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5625
+--- !u!114 &1487739056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487739051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Kickable
+  _rigidbody: {fileID: 1487739054}
+  _explosionVfxPrefab: {fileID: 0}
 --- !u!1 &1547796837
 GameObject:
   m_ObjectHideFlags: 0
@@ -10883,7 +11017,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1603105885}
   _explosionVfxPrefab: {fileID: 0}
 --- !u!58 &1603105884
 CircleCollider2D:
@@ -11055,7 +11189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1608120537}
   _explosionVfxPrefab: {fileID: 0}
 --- !u!58 &1608120536
 CircleCollider2D:
@@ -11272,6 +11406,90 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1681657744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1681657745}
+  - component: {fileID: 1681657746}
+  - component: {fileID: 1681657747}
+  m_Layer: 0
+  m_Name: right
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1681657745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681657744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 629295609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1681657746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681657744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41bf64b7ad3b34741a64bf08085eb82d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KickAttack
+  _lifetime: 0.1
+  _kickAmount: {x: 0, y: 7, z: 0}
+--- !u!70 &1681657747
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681657744}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.5, y: 1}
+  m_Direction: 0
 --- !u!1 &1713026145
 GameObject:
   m_ObjectHideFlags: 0
@@ -14422,6 +14640,7 @@ GameObject:
   - component: {fileID: 1823903837}
   - component: {fileID: 1823903839}
   - component: {fileID: 1823903838}
+  - component: {fileID: 1823903840}
   m_Layer: 0
   m_Name: energyDrink_Item
   m_TagString: Untagged
@@ -14567,6 +14786,20 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.3125
+--- !u!114 &1823903840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823903835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Kickable
+  _rigidbody: {fileID: 1823903838}
+  _explosionVfxPrefab: {fileID: 0}
 --- !u!1 &1834185482
 GameObject:
   m_ObjectHideFlags: 0

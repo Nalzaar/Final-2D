@@ -9,7 +9,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text _timerDisplay;
     // Add member variables for all of the Text you'll need to update.
 
-    private List<ChecklistItemUI> _checklistItems;
+    private List<ChecklistItemUI> _checklistItems = new List<ChecklistItemUI>();
 
     // ------------------------------------------------------------------------
     public void SetRequiredItems (List<GameObject> items)
@@ -22,11 +22,13 @@ public class HUD : MonoBehaviour
         {
 
             ChecklistItemUI checklistItem = Instantiate(_checklistItemPrefab, _checklistParent);
+            Debug.Log("Pop-up");
             
+
             checklistItem.SetItem(item);
 
-            
-            
+            _checklistItems.Add(checklistItem);
+
         }
         
     }
@@ -37,6 +39,14 @@ public class HUD : MonoBehaviour
         // Find the ChecklistItem in _checklistItems whose required item is the
         //      'item' input for this method.
         // Tell that item we found it!
+        foreach (ChecklistItemUI objI in _checklistItems)
+        {
+            if (objI._requiredItem == item)
+            {
+                objI.FoundItem();
+            }
+        }
+        
     }
 
     // ------------------------------------------------------------------------

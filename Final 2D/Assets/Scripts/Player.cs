@@ -60,12 +60,13 @@ public class Player : MonoBehaviour
         {
             _animator.SetTrigger("Kick");
             _spriteRenderer.flipX = true;
-            
+            _kickLeft.SetActive(true);
         }
         else
         {
             _animator.SetTrigger("Kick");
             _spriteRenderer.flipX = false;
+            _kickRight.SetActive(true);
         }
 
         
