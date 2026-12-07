@@ -11,8 +11,13 @@ public class Kickable : MonoBehaviour
     [SerializeField] private Rigidbody2D _rigidbody;
     [SerializeField] private GameObject _explosionVfxPrefab;
     // Add a member variable to represent this item's rarity.
-    private Rarity _rarity;
+    [SerializeField] private Rarity _rarity;
     private bool _wasKicked;
+
+    //kick test
+    private int _timesKicked = 0;
+    //kick test
+
     private GameController _gameController;
 
     // ------------------------------------------------------------------------
@@ -27,11 +32,16 @@ public class Kickable : MonoBehaviour
     {
         // Set the 'was kicked' flag.
         _wasKicked = true;
+        _timesKicked += 1;
         // Add the input force to the rigidbody to make the item fly.
-        _rigidbody.AddForce(force, ForceMode2D.Impulse);
-        Debug.Log("force");
-        // Let the GameController know this object was kicked.
-        _gameController.Kicked(gameObject, _rarity);
+        if (_timesKicked == 1)
+        {
+            _rigidbody.AddForce(force, ForceMode2D.Impulse);
+            Debug.Log("force");
+            // Let the GameController know this object was kicked.
+            _gameController.Kicked(gameObject, _rarity);
+        }
+       
     }
 
     // ------------------------------------------------------------------------
@@ -48,7 +58,9 @@ public class Kickable : MonoBehaviour
     private void Explode()
     {
         // Create the explosion VFX.
-
+        GameObject remains = Instantiate(_explosionVfxPrefab);
+        remains.transform.position = transform.position;
         // Destroy this item.
+        Destroy(gameObject);
     }
 }
