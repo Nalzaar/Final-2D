@@ -3,7 +3,7 @@
 ### Milestone 1
 A technical problem I encountered while working on my final was getting my Timer Text to update. I initially approached like previous timers I've encountered in this class were we normally just get the value we need and turn it into a string and just project into the text. But to my surprise, the text didn't update and then was when I realized I had to pay attention to the component side of things and not just the scripts. Unfortunately I gave the wrong object the component and kept repeating the process until I decided to step back and went through each object whether it be a parent and an object and checked what components were already on an object before and then finally tied the text onto the component attached to the HUD object. 
 ### Milestone 2
-TODO.
+A technical problem that I encountered while building my final was that I was occasionally getting my UI marked as if I kicked 2 items even though I only kicked the item once. When I thought of I realized I needed a way to to tell the system that it was already kicked and didn't need to be counted as kicked again. So I made a variable that I named _timesKicked that starts and always increments whenever an item is kicked. I did this so that it tells the GameController that an item was kicked only once when the variable is equal to 1.
 
 ## Playtesting Reports
 ### Milestone 1
@@ -11,7 +11,7 @@ TODO.
 TODO.
 
 #### Report 2
-A technical problem that I encountered while building my final was that I was occasionally getting my UI marked as if I kicked 2 items even though I only kicked the item once. When I thought of I realized I needed a way to to tell the system that it was already kicked and didn't need to be counted as kicked again. So I made a variable that I named _timesKicked that starts and always increments whenever an item is kicked. I did this so that it tells the GameController that an item was kicked only once when the variable is equal to 1.
+TODO.
 
 ### Milestone 2
 #### Report 1
